@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Open Me</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #c7d2fe, #fbcfe8);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255, 105, 180, 0.6);
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* Folder */
+.folder {
+    width: 220px;
+    height: 150px;
+    background: linear-gradient(145deg, #fcd34d, #fbbf24);
+    position: relative;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.folder:hover {
+    transform: scale(1.1) rotate(-3deg);
+}
+
+.folder::before {
+    content: "";
+    position: absolute;
+    top: -25px;
+    left: 20px;
+    width: 90px;
+    height: 35px;
+    background: #fbbf24;
+    border-radius: 8px 8px 0 0;
+}
+
+.folder.open {
+    transform: scale(0.4) rotate(-25deg);
+    opacity: 0;
+}
+
+/* Glow */
+.glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(255,255,255,0.7), transparent);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: 0.7s;
+}
+
+.glow.show {
+    transform: translate(-50%, -50%) scale(1.6);
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0) rotateY(90deg);
+    width: 380px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    color: #111;
+    transition: 0.7s ease;
+    z-index: 3;
+}
+
+.letter.show {
+    transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+}
+
+h2 {
+    text-align: center;
+    color: #ec4899;
+}
+
+/* typing */
+.typing {
+    border-right: 2px solid black;
+    white-space: pre-line;
+    overflow: hidden;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* button */
+.closeBtn {
+    margin-top: 15px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 8px 15px;
+    border: none;
+    background: #ec4899;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.closeBtn:hover {
+    background: #db2777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="folder" onclick="openFolder()"></div>
+<div class="glow" id="glow"></div>
+
+<div class="letter" id="letter">
+    <h2>For You </h2>
+    <p class="typing" id="text"></p>
+    <button class="closeBtn" onclick="closeLetter()">Close</button>
+</div>
+
+<script>
+const message = `
+
+Hiiiiiiiiiii...... since bakasyon tayo,ngayon ako nagkaroon 
+ng lakas ng loob para sabihin to sayo.
+gumawa na lng ako ng website kasi alam mo naman
+napaka sobra kong mahiyain sayo and ito na
+rin yung way para sabihin sayo to.
+
+i just want to confess my feelings for you.
+i’ve been wanting to say this for a long time.
+
+i like you.
+
+i know you like someone else,
+and i know marami pang mas better kaysa sakin.
+
+but still, i just want you to know what i feel,
+kasi ayoko na itago pa kahit halata na HAHAHAA
+
+i respect your feelings,
+and okay lang if you don’t feel the same way.
+
+i just wanted to be honest with you,
+and at least now, nasabi ko na.
+
+thank you for reading this hanggang dulo `;
+
+let i = 0;
+
+function typeEffect() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeEffect, 20);
+    }
+}
+
+function openFolder() {
+    document.querySelector('.folder').classList.add('open');
+    document.getElementById('glow').classList.add('show');
+
+    setTimeout(() => {
+        document.getElementById('letter').classList.add('show');
+        typeEffect();
+    }, 500);
+}
+
+function closeLetter() {
+    document.getElementById('letter').classList.remove('show');
+    document.querySelector('.folder').classList.remove('open');
+    document.getElementById('glow').classList.remove('show');
+    document.getElementById("text").innerHTML = "";
+    i = 0;
+}
+
+/* hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
